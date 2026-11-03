@@ -1,0 +1,390 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01DF0C478F30E1AFBCA4A6B9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8CE5BF30D8853D6F6DDC8348 /* Assets.xcassets */; };
+		44E6F52ADA2CE167CE80FB96 /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7684D3544E79EEDBC1A43E2 /* BrowserView.swift */; };
+		484CEBB7A96A271681429028 /* InterfacesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2710DC5010621DED0B61B844 /* InterfacesView.swift */; };
+		50F723CA5A72DB98E92D4733 /* PageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9117E269970E3491625877D6 /* PageView.swift */; };
+		66E92CCCE6D25D27A47F7F42 /* BookmarksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F805E7244C5B652A79798664 /* BookmarksView.swift */; };
+		72BDBCBFF75E5A6F26E7FE27 /* ReTiCaBrowserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD4FE89E961D543A4F7AFA1 /* ReTiCaBrowserApp.swift */; };
+		7538AF6202F9DF68ABBF999C /* TabSwitcherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9B263271847CE43DCD06CB /* TabSwitcherView.swift */; };
+		8EAD95CB24E8BEE09025C51A /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E918D79C3C2371A3D1761B /* DiscoverView.swift */; };
+		DA3F52A134AAD2D165905248 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61A38F9B722663A763D4A853 /* RootView.swift */; };
+		FB71214F2127BCA8CAEF385E /* ReTiCaBrowserCore in Frameworks */ = {isa = PBXBuildFile; productRef = 549EB729CA89857C689599F0 /* ReTiCaBrowserCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0CD4FE89E961D543A4F7AFA1 /* ReTiCaBrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReTiCaBrowserApp.swift; sourceTree = "<group>"; };
+		2710DC5010621DED0B61B844 /* InterfacesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterfacesView.swift; sourceTree = "<group>"; };
+		61A38F9B722663A763D4A853 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		8CE5BF30D8853D6F6DDC8348 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9117E269970E3491625877D6 /* PageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageView.swift; sourceTree = "<group>"; };
+		A7E918D79C3C2371A3D1761B /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		D71472B5F74D6221304DC85E /* ReTiCaBrowserCore */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ReTiCaBrowserCore; sourceTree = SOURCE_ROOT; };
+		D73E9AA9EAD7C2F673E1AF63 /* ReTiCaBrowser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReTiCaBrowser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED9B263271847CE43DCD06CB /* TabSwitcherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabSwitcherView.swift; sourceTree = "<group>"; };
+		F7684D3544E79EEDBC1A43E2 /* BrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserView.swift; sourceTree = "<group>"; };
+		F805E7244C5B652A79798664 /* BookmarksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarksView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FE9BE56A35EF46536E6AD21D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB71214F2127BCA8CAEF385E /* ReTiCaBrowserCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		460B88E61993BF50A19984D3 /* ReTiCaBrowser */ = {
+			isa = PBXGroup;
+			children = (
+				8CE5BF30D8853D6F6DDC8348 /* Assets.xcassets */,
+				F805E7244C5B652A79798664 /* BookmarksView.swift */,
+				F7684D3544E79EEDBC1A43E2 /* BrowserView.swift */,
+				A7E918D79C3C2371A3D1761B /* DiscoverView.swift */,
+				2710DC5010621DED0B61B844 /* InterfacesView.swift */,
+				9117E269970E3491625877D6 /* PageView.swift */,
+				0CD4FE89E961D543A4F7AFA1 /* ReTiCaBrowserApp.swift */,
+				61A38F9B722663A763D4A853 /* RootView.swift */,
+				ED9B263271847CE43DCD06CB /* TabSwitcherView.swift */,
+			);
+			path = ReTiCaBrowser;
+			sourceTree = "<group>";
+		};
+		5A4304325506D7B037C31A6E = {
+			isa = PBXGroup;
+			children = (
+				E6B8F01931337F7AE45807B0 /* Packages */,
+				460B88E61993BF50A19984D3 /* ReTiCaBrowser */,
+				61D386FB2BCF816C12FFEB11 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		61D386FB2BCF816C12FFEB11 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D73E9AA9EAD7C2F673E1AF63 /* ReTiCaBrowser.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E6B8F01931337F7AE45807B0 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				D71472B5F74D6221304DC85E /* ReTiCaBrowserCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A6338B83BC116EA0C3B73A1 /* ReTiCaBrowser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAE720CA6D937D4D1FDA8EDE /* Build configuration list for PBXNativeTarget "ReTiCaBrowser" */;
+			buildPhases = (
+				4DC62356F557EFFF11987AE0 /* Sources */,
+				4CF89FFD6873AF8CCFC4D6FC /* Resources */,
+				FE9BE56A35EF46536E6AD21D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ReTiCaBrowser;
+			packageProductDependencies = (
+				549EB729CA89857C689599F0 /* ReTiCaBrowserCore */,
+			);
+			productName = ReTiCaBrowser;
+			productReference = D73E9AA9EAD7C2F673E1AF63 /* ReTiCaBrowser.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3D3F85247F204BE67274171C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = D274E53610A76CCCC581040A /* Build configuration list for PBXProject "ReTiCaBrowser" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5A4304325506D7B037C31A6E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3841DBA1EAB6537B1E70F067 /* XCLocalSwiftPackageReference "ReTiCaBrowserCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 61D386FB2BCF816C12FFEB11 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A6338B83BC116EA0C3B73A1 /* ReTiCaBrowser */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4CF89FFD6873AF8CCFC4D6FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01DF0C478F30E1AFBCA4A6B9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4DC62356F557EFFF11987AE0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66E92CCCE6D25D27A47F7F42 /* BookmarksView.swift in Sources */,
+				44E6F52ADA2CE167CE80FB96 /* BrowserView.swift in Sources */,
+				8EAD95CB24E8BEE09025C51A /* DiscoverView.swift in Sources */,
+				484CEBB7A96A271681429028 /* InterfacesView.swift in Sources */,
+				50F723CA5A72DB98E92D4733 /* PageView.swift in Sources */,
+				72BDBCBFF75E5A6F26E7FE27 /* ReTiCaBrowserApp.swift in Sources */,
+				DA3F52A134AAD2D165905248 /* RootView.swift in Sources */,
+				7538AF6202F9DF68ABBF999C /* TabSwitcherView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1EA7730C4F9893889B18792A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = HK6WSAR793;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6CB797649CD88A4A3701796C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = HK6WSAR793;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ReTiCABrwsr;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.lithobyte.ReTiCABrwsr;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B0BC160D29A6BFC5857B662F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = HK6WSAR793;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		E9164786C02A4B4B84AD443E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = HK6WSAR793;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ReTiCABrwsr;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.lithobyte.ReTiCABrwsr;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AAE720CA6D937D4D1FDA8EDE /* Build configuration list for PBXNativeTarget "ReTiCaBrowser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9164786C02A4B4B84AD443E /* Debug */,
+				6CB797649CD88A4A3701796C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D274E53610A76CCCC581040A /* Build configuration list for PBXProject "ReTiCaBrowser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0BC160D29A6BFC5857B662F /* Debug */,
+				1EA7730C4F9893889B18792A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		3841DBA1EAB6537B1E70F067 /* XCLocalSwiftPackageReference "ReTiCaBrowserCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ReTiCaBrowserCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		549EB729CA89857C689599F0 /* ReTiCaBrowserCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ReTiCaBrowserCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3D3F85247F204BE67274171C /* Project object */;
+}

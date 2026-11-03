@@ -1,0 +1,36 @@
+name: ReTiCaBrowser
+options:
+  bundleIdPrefix: co.lithobyte
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  ReTiCaBrowserCore:
+    path: ReTiCaBrowserCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: HK6WSAR793
+    CODE_SIGN_STYLE: Automatic
+targets:
+  ReTiCaBrowser:
+    type: application
+    platform: iOS
+    sources:
+      - ReTiCaBrowser
+    dependencies:
+      - package: ReTiCaBrowserCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: co.lithobyte.ReTiCABrwsr
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ReTiCABrwsr
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Connects to Reticulum nodes on your local network.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
