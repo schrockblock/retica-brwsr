@@ -658,6 +658,9 @@ public struct BrowserFeature {
                     effects.append(fail(&state, tab: id, "The node didn't answer the connection request."))
                 case .handshakeRejected:
                     effects.append(fail(&state, tab: id, "The node rejected the connection."))
+                case .stampFailure:
+                    // Nothing was sent: the node demands a link stamp we couldn't compute in time.
+                    effects.append(fail(&state, tab: id, "The node requires more proof-of-work than this device could provide."))
                 }
             }
             return .merge(effects)
