@@ -143,6 +143,27 @@ public struct MicronDocument: Equatable, Sendable {
             return nil
         }
     }
+
+    /// The page as plain text, one line per row, for selecting and copying. Indents become
+    /// spaces, dividers a short rule, and checkboxes/radios their labels; fields are dropped.
+    public var plainText: String {
+        lines.map { line in
+            let body: String
+            switch line.kind {
+            case let .divider(character):
+                body = String(repeating: String(character), count: 32)
+            case .text, .heading:
+                body = line.elements.map { element in
+                    switch element {
+                    case let .text(string, _, _): string
+                    case let .checkbox(choice), let .radio(choice): choice.label
+                    case .field: ""
+                    }
+                }.joined()
+            }
+            return body.isEmpty ? "" : String(repeating: " ", count: line.indent) + body
+        }.joined(separator: "\n")
+    }
 }
 
 public enum MicronParser {

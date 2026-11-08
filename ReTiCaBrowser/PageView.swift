@@ -89,9 +89,11 @@ private struct MicronLineView: View {
                     }
                 }
             } else {
+                // Long-press a line to copy it; "Select Text" in the menu allows finer selection.
                 Text(attributed(Array(line.elements.enumerated())))
                     .multilineTextAlignment(textAlignment)
                     .fixedSize(horizontal: !wrap, vertical: false)
+                    .textSelection(.enabled)
             }
         }
     }

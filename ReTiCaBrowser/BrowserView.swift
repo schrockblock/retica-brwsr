@@ -6,6 +6,7 @@ struct BrowserView: View {
     @Bindable var store: StoreOf<BrowserFeature>
     @FocusState private var addressFocused: Bool
     @State private var isAddingBookmark = false
+    @State private var isSelectingText = false
 
     var body: some View {
         NavigationStack {
@@ -24,6 +25,11 @@ struct BrowserView: View {
             .sheet(isPresented: $isAddingBookmark) {
                 if let page = store.current.page {
                     AddBookmarkSheet(store: store, url: page.url, title: store.pageTitle ?? page.url.string)
+                }
+            }
+            .sheet(isPresented: $isSelectingText) {
+                if let page = store.current.page {
+                    SelectTextSheet(title: store.pageTitle ?? page.url.string, text: page.document.plainText)
                 }
             }
         }
@@ -127,6 +133,16 @@ struct BrowserView: View {
                 }
                 if let page = store.current.page {
                     Button {
+                        isSelectingText = true
+                    } label: {
+                        Label("Select Text", systemImage: "text.cursor")
+                    }
+                    Button {
+                        UIPasteboard.general.string = page.document.plainText
+                    } label: {
+                        Label("Copy Page Text", systemImage: "doc.plaintext")
+                    }
+                    Button {
                         UIPasteboard.general.string = page.url.string
                     } label: {
                         Label("Copy Address", systemImage: "doc.on.doc")
@@ -152,6 +168,51 @@ struct TabCountBadge: View {
             .frame(minWidth: 20, minHeight: 20)
             .overlay(RoundedRectangle(cornerRadius: 5).stroke(lineWidth: 1.5))
             .padding(2)
+    }
+}
+
+/// The page as plain text in a read-only UITextView, so any range can be selected and copied —
+/// SwiftUI's `.textSelection` on iOS only copies a whole `Text` at a time.
+struct SelectTextSheet: View {
+    let title: String
+    let text: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            SelectableTextView(text: text)
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Copy All") {
+                            UIPasteboard.general.string = text
+                            dismiss()
+                        }
+                    }
+                }
+        }
+    }
+}
+
+private struct SelectableTextView: UIViewRepresentable {
+    let text: String
+
+    func makeUIView(context: Context) -> UITextView {
+        let view = UITextView()
+        view.isEditable = false
+        view.isSelectable = true
+        view.font = .monospacedSystemFont(ofSize: PageView.fontSize, weight: .regular)
+        view.textContainerInset = UIEdgeInsets(top: 12, left: 8, bottom: 12, right: 8)
+        view.alwaysBounceVertical = true
+        return view
+    }
+
+    func updateUIView(_ view: UITextView, context: Context) {
+        if view.text != text { view.text = text }
     }
 }
 

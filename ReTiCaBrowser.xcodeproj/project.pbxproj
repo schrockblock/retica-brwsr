@@ -238,7 +238,7 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = HK6WSAR793;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = ReTiCABrwsr;
+				INFOPLIST_KEY_CFBundleDisplayName = ReticaBrwsr;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -331,7 +331,7 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = HK6WSAR793;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = ReTiCABrwsr;
+				INFOPLIST_KEY_CFBundleDisplayName = ReticaBrwsr;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

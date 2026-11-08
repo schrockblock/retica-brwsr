@@ -136,6 +136,21 @@ struct MicronTests {
         #expect(r.name == "size" && r.value == "L" && r.label == "Large" && !r.checked)
     }
 
+    @Test func plainTextJoinsStyledRunsAndLinks() {
+        let doc = MicronParser.parse("go `!`[Home`:/page/index.mu]`! now\n\nend")
+        #expect(doc.plainText == "go Home now\n\nend")
+    }
+
+    @Test func plainTextIndentsSectionsAndDrawsDividers() {
+        let doc = MicronParser.parse(">>Sub\nbody\n-=")
+        #expect(doc.plainText == "  Sub\n  body\n  " + String(repeating: "=", count: 32))
+    }
+
+    @Test func plainTextKeepsChoiceLabelsAndDropsFields() {
+        let doc = MicronParser.parse("Name: `<16|username`bob>\n`<?|food|pizza`Pizza>")
+        #expect(doc.plainText == "Name: \nPizza")
+    }
+
     @Test func headingWithAFieldBecomesText() {
         let doc = MicronParser.parse(">Search `<q`>")
         #expect(doc.lines[0].kind == .text)
