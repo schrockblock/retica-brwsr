@@ -187,6 +187,9 @@ public struct BrowserFeature {
         case addressSubmitted
         case open(NomadURL)
         case openInNewTab(NomadURL)
+        /// iOS handed the app a link in one of `NomadURL.deepLinkSchemes`: a valid one opens in
+        /// a new tab, anything else is ignored.
+        case openURL(URL)
         case newTabTapped
         case selectTab(UUID)
         case closeTab(UUID)
@@ -273,13 +276,22 @@ public struct BrowserFeature {
             case .addressSubmitted:
                 switch NomadURL.parse(state.current.addressText, relativeTo: state.current.page?.url.destinationHash) {
                 case let .success(target):
-                    let vars = target.vars.isEmpty ? nil
-                        : Dictionary(uniqueKeysWithValues: target.vars.map { ("var_" + $0.key, $0.value) })
-                    return navigate(&state, tab: tabID, to: target.url, data: FormState.encode(vars), navigation: .push)
+                    return navigate(&state, tab: tabID, to: target.url, data: Self.requestData(for: target.vars),
+                                    navigation: .push)
                 case let .failure(error):
                     state.current.error = Self.message(for: error)
                     return .none
                 }
+
+            case let .openURL(url):
+                guard case let .success(target) = NomadURL.parse(deepLink: url) else { return .none }
+                // A link that launched the app can get here before `.task`. Restoring after the
+                // tab is added would replace it with the saved tabs, so restore first.
+                _ = restoreSession(&state)
+                let id = addTab(&state)
+                state.tab = .browser
+                return navigate(&state, tab: id, to: target.url, data: Self.requestData(for: target.vars),
+                                navigation: .push)
 
             case let .open(url):
                 state.tab = .browser
@@ -755,6 +767,13 @@ public struct BrowserFeature {
         case let .string(text)?: return Data(text.utf8)
         default: return nil
         }
+    }
+
+    /// The request body for an address typed or linked with a `` `k=v `` suffix: each var goes
+    /// out as `var_<key>`, as NomadNet sends them.
+    static func requestData(for vars: [String: String]) -> Data {
+        FormState.encode(vars.isEmpty ? nil
+            : Dictionary(uniqueKeysWithValues: vars.map { ("var_" + $0.key, $0.value) }))
     }
 
     static func message(for error: NomadURL.ParseError) -> String {

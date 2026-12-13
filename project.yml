@@ -23,6 +23,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: co.lithobyte.ReTiCABrwsr
         GENERATE_INFOPLIST_FILE: YES
+        # Holds only CFBundleURLTypes (the URL schemes); merged with the generated plist.
+        INFOPLIST_FILE: ReTiCaBrowser/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: ReticaBrwsr
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES

@@ -22,6 +22,7 @@
 /* Begin PBXFileReference section */
 		0CD4FE89E961D543A4F7AFA1 /* ReTiCaBrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReTiCaBrowserApp.swift; sourceTree = "<group>"; };
 		2710DC5010621DED0B61B844 /* InterfacesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterfacesView.swift; sourceTree = "<group>"; };
+		5B1E0D7A3C9F42E68A7D10C4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		61A38F9B722663A763D4A853 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		8CE5BF30D8853D6F6DDC8348 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9117E269970E3491625877D6 /* PageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageView.swift; sourceTree = "<group>"; };
@@ -52,6 +53,7 @@
 				F805E7244C5B652A79798664 /* BookmarksView.swift */,
 				F7684D3544E79EEDBC1A43E2 /* BrowserView.swift */,
 				A7E918D79C3C2371A3D1761B /* DiscoverView.swift */,
+				5B1E0D7A3C9F42E68A7D10C4 /* Info.plist */,
 				2710DC5010621DED0B61B844 /* InterfacesView.swift */,
 				9117E269970E3491625877D6 /* PageView.swift */,
 				0CD4FE89E961D543A4F7AFA1 /* ReTiCaBrowserApp.swift */,
@@ -238,6 +240,7 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = HK6WSAR793;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReTiCaBrowser/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ReticaBrwsr;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -331,6 +334,7 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = HK6WSAR793;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReTiCaBrowser/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ReticaBrwsr;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

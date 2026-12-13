@@ -79,4 +79,39 @@ public struct NomadURL: Equatable, Hashable, Codable, Sendable {
         }
         return .success(Target(url: NomadURL(destinationHash: hash, path: path), vars: vars))
     }
+
+    /// The URL schemes the app claims from iOS. Keep in step with `CFBundleURLSchemes` in the
+    /// app's Info.plist: iOS only delivers the schemes listed there.
+    public static let deepLinkSchemes: Set<String> = ["nomadnetwork", "nomadnet", "reticulum", "rns", "reticabrwsr"]
+
+    /// Resolves a link iOS handed to the app: one of `deepLinkSchemes`, then (with or without
+    /// `//`) anything `parse(_:relativeTo:)` accepts as an absolute address, e.g.
+    /// `nomadnetwork://<hash>:/page/index.mu`. Percent-encoding is undone first, since a URL
+    /// can't carry the backtick and pipe of a `` `k=v|k2=v2 `` suffix literally.
+    ///
+    /// The colon between hash and path is optional here (`nomadnetwork://<hash>/page/index.mu`).
+    /// To a URL that colon introduces an empty port, and Foundation drops it whenever it has to
+    /// re-encode the link, which it does for any link holding a backtick, pipe or space.
+    public static func parse(deepLink url: URL) -> Result<Target, ParseError> {
+        let raw = url.absoluteString
+        guard let colon = raw.firstIndex(of: ":") else { return .failure(.malformed) }
+        let scheme = raw[..<colon].lowercased()
+        guard deepLinkSchemes.contains(scheme) else { return .failure(.unsupported("\(scheme): links")) }
+        var rest = raw[raw.index(after: colon)...]
+        if rest.hasPrefix("//") { rest = rest.dropFirst(2) }
+        guard var address = rest.removingPercentEncoding else { return .failure(.malformed) }
+
+        // Put back a dropped colon: the path starts at the first slash, unless a colon already
+        // marked it. Only the part before any `` ` `` is looked at; vars may hold either character.
+        let head = address.prefix { $0 != "`" }
+        if let slash = head.firstIndex(of: "/"), !head[..<slash].contains(":") {
+            // A lone trailing slash (`scheme://<hash>/`) is no path at all.
+            if address[slash...].hasPrefix("/`") || address[slash...] == "/" {
+                address.remove(at: slash)
+            } else {
+                address.insert(":", at: slash)
+            }
+        }
+        return parse(address, relativeTo: nil)
+    }
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Everything else is generated from the INFOPLIST_KEY_ build settings and merged with this
+	     file. URL types have no build setting. Keep the schemes in step with
+	     NomadURL.deepLinkSchemes. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>co.lithobyte.ReTiCABrwsr.page</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>nomadnetwork</string>
+				<string>nomadnet</string>
+				<string>reticulum</string>
+				<string>rns</string>
+				<string>reticabrwsr</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
