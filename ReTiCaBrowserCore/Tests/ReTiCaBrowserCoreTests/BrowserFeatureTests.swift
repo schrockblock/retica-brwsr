@@ -45,7 +45,9 @@ struct BrowserFeatureTests {
             $0.current.load = nil
             $0.current.page = BrowserFeature.Page(url: self.index, markup: markup,
                                                   document: MicronParser.parse(markup))
-            $0.cache[self.index] = markup
+            // No cache header: kept for NomadNet's default 12 hours from now (1 000).
+            $0.cache[self.index] = CachedPage(markup: markup,
+                                              expires: Date(timeIntervalSince1970: 1_000 + 12 * 60 * 60))
             $0.busyLinks = []
         }
         #expect(store.state.pageTitle == "Welcome")
@@ -134,7 +136,7 @@ struct BrowserFeatureTests {
         var state = BrowserFeature.State()
         state.current.page = BrowserFeature.Page(url: about, markup: "about", document: MicronParser.parse("about"))
         state.current.back = [index]
-        state.cache[index] = "home"
+        state.cache[index] = CachedPage(markup: "home", expires: Date(timeIntervalSince1970: 1_000_000))
         let store = makeStore(state)
         await store.send(.backTapped)
         #expect(store.state.current.page?.url == index)
@@ -146,7 +148,7 @@ struct BrowserFeatureTests {
     @Test func linkTapResolvesRelativeToTheCurrentNode() async {
         var state = BrowserFeature.State()
         state.current.page = BrowserFeature.Page(url: index, markup: "", document: MicronParser.parse(""))
-        state.cache[about] = "about"
+        state.cache[about] = CachedPage(markup: "about", expires: Date(timeIntervalSince1970: 1_000_000))
         let store = makeStore(state)
         await store.send(.linkTapped(MicronLink(target: ":/page/about.mu")))
         #expect(store.state.current.page?.url == about)
@@ -229,7 +231,7 @@ struct BrowserFeatureTests {
     @Test func openInNewTabKeepsTheOldTabsPage() async {
         var state = BrowserFeature.State()
         state.current.page = BrowserFeature.Page(url: index, markup: "home", document: MicronParser.parse("home"))
-        state.cache[about] = "about"
+        state.cache[about] = CachedPage(markup: "about", expires: Date(timeIntervalSince1970: 1_000_000))
         let first = state.selectedTabID
         let store = makeStore(state)
         await store.send(.openInNewTab(about))

@@ -7,6 +7,8 @@ struct BrowserView: View {
     @FocusState private var addressFocused: Bool
     @State private var isAddingBookmark = false
     @State private var isSelectingText = false
+    /// The node the user asked to identify to while the device has no identity yet.
+    @State private var nodeAwaitingIdentity: Data?
 
     var body: some View {
         NavigationStack {
@@ -32,13 +34,44 @@ struct BrowserView: View {
                     SelectTextSheet(title: store.pageTitle ?? page.url.string, text: page.document.plainText)
                 }
             }
+            .confirmationDialog("Create an identity?", isPresented: Binding(
+                get: { nodeAwaitingIdentity != nil },
+                set: { if !$0 { nodeAwaitingIdentity = nil } }), titleVisibility: .visible) {
+                Button("Create Identity and Identify") {
+                    if let node = nodeAwaitingIdentity { store.send(.setIdentify(node: node, on: true)) }
+                    nodeAwaitingIdentity = nil
+                }
+                Button("Cancel", role: .cancel) { nodeAwaitingIdentity = nil }
+            } message: {
+                Text(IdentityCopy.creating)
+            }
         }
+    }
+
+    /// The menu's "Identify to This Node" switch. Turning it on for the first time on a device
+    /// with no identity asks first, because that creates one.
+    private func identifyBinding(for node: Data) -> Binding<Bool> {
+        Binding(
+            get: { store.identifiesToCurrentNode },
+            set: { on in
+                if on, store.identity == .absent {
+                    nodeAwaitingIdentity = node
+                } else {
+                    store.send(.setIdentify(node: node, on: on))
+                }
+            })
     }
 
     private var addressBar: some View {
         HStack(spacing: 8) {
-            Image(systemName: "point.3.connected.trianglepath.dotted")
-                .foregroundStyle(.secondary)
+            if store.identifiesToCurrentNode {
+                Image(systemName: "person.badge.key.fill")
+                    .foregroundStyle(.tint)
+                    .accessibilityLabel("Identifying to this node")
+            } else {
+                Image(systemName: "point.3.connected.trianglepath.dotted")
+                    .foregroundStyle(.secondary)
+            }
             TextField("Node address (hash or hash:/page/…)", text: $store.current.addressText)
                 .font(.system(.footnote, design: .monospaced))
                 .textInputAutocapitalization(.never)
@@ -125,6 +158,12 @@ struct BrowserView: View {
                           systemImage: store.isBookmarked ? "bookmark.slash" : "bookmark")
                 }
                 .disabled(store.current.page == nil)
+                if let node = store.currentNode {
+                    // Off by default for every node. Changing it reconnects and reloads the page.
+                    Toggle(isOn: identifyBinding(for: node)) {
+                        Label("Identify to This Node", systemImage: "person.badge.key")
+                    }
+                }
                 Button {
                     store.send(.wrapLinesToggled)
                 } label: {

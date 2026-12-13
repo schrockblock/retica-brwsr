@@ -120,6 +120,14 @@ extension SharedKey where Self == FileStorageKey<[InterfaceEntry]>.Default {
     }
 }
 
+extension SharedKey where Self == FileStorageKey<Set<Data>>.Default {
+    /// Destination hashes of the nodes the user chose to identify to. Empty by default: the
+    /// browser identifies to no node it wasn't told to.
+    public static var identifyNodes: Self {
+        Self[.fileStorage(.documentsDirectory.appending(component: "identify-nodes.json")), default: []]
+    }
+}
+
 extension SharedKey where Self == AppStorageKey<Bool>.Default {
     public static var wrapLines: Self { Self[.appStorage("wrapLines"), default: true] }
 }

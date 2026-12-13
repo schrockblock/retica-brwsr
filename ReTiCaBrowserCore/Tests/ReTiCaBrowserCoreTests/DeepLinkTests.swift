@@ -188,6 +188,7 @@ struct DeepLinkScenarioTests {
         let store = TestStore(initialState: state) { BrowserFeature() } withDependencies: {
             $0.uuid = .incrementing
             $0.continuousClock = TestClock()
+            $0.date.now = Date(timeIntervalSince1970: 1_000)
         }
         store.exhaustivity = .off
         return store
@@ -238,7 +239,8 @@ struct DeepLinkScenarioTests {
     @Test func aLinkToACachedPageShowsItWithoutLoading() async {
         let store = makeStore(saved: twoSavedTabs)
         await store.send(.task)
-        await store.send(.binding(.set(\.cache, [url("/page/new.mu"): ">Cached"])))
+        await store.send(.binding(.set(\.cache, [url("/page/new.mu"): CachedPage(markup: ">Cached",
+                                                                             expires: Date(timeIntervalSince1970: 1_000_000))])))
         await store.send(.openURL(link("nomadnetwork://\(deepLinkHashHex):/page/new.mu")))
         #expect(store.state.tabs.count == 3)
         #expect(store.state.current.page?.url == url("/page/new.mu"))

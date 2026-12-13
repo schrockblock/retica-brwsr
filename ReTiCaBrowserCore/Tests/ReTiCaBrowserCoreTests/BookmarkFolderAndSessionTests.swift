@@ -148,6 +148,7 @@ struct SessionTests {
         let store = TestStore(initialState: state) { BrowserFeature() } withDependencies: {
             $0.uuid = .incrementing
             $0.continuousClock = TestClock()
+            $0.date.now = Date(timeIntervalSince1970: 1_000)
         }
         store.exhaustivity = .off
         return store
@@ -212,7 +213,8 @@ struct SessionTests {
     @Test func savedPagesIncludeTheirMarkup() async {
         let store = makeStore(saved: SavedSession())
         await store.send(.task)
-        await store.send(.binding(.set(\.cache, [url("/page/a.mu"): "`!hello"])))
+        await store.send(.binding(.set(\.cache, [url("/page/a.mu"): CachedPage(markup: "`!hello",
+                                                                           expires: Date(timeIntervalSince1970: 1_000_000))])))
         await store.send(.open(url("/page/a.mu")))
         let tab = store.state.savedSession.tabs.first { $0.id == store.state.selectedTabID }
         #expect(tab?.url == url("/page/a.mu"))

@@ -25,6 +25,7 @@
 		5B1E0D7A3C9F42E68A7D10C4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		61A38F9B722663A763D4A853 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		8CE5BF30D8853D6F6DDC8348 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8D2A6C4E1F7B43A9B05E91D3 /* ReTiCaBrowser.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReTiCaBrowser.entitlements; sourceTree = "<group>"; };
 		9117E269970E3491625877D6 /* PageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageView.swift; sourceTree = "<group>"; };
 		A7E918D79C3C2371A3D1761B /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
 		D71472B5F74D6221304DC85E /* ReTiCaBrowserCore */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ReTiCaBrowserCore; sourceTree = SOURCE_ROOT; };
@@ -56,6 +57,7 @@
 				5B1E0D7A3C9F42E68A7D10C4 /* Info.plist */,
 				2710DC5010621DED0B61B844 /* InterfacesView.swift */,
 				9117E269970E3491625877D6 /* PageView.swift */,
+				8D2A6C4E1F7B43A9B05E91D3 /* ReTiCaBrowser.entitlements */,
 				0CD4FE89E961D543A4F7AFA1 /* ReTiCaBrowserApp.swift */,
 				61A38F9B722663A763D4A853 /* RootView.swift */,
 				ED9B263271847CE43DCD06CB /* TabSwitcherView.swift */,
@@ -235,6 +237,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ReTiCaBrowser/ReTiCaBrowser.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
@@ -329,6 +332,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ReTiCaBrowser/ReTiCaBrowser.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;

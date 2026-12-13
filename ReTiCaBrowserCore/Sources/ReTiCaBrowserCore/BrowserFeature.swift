@@ -85,7 +85,11 @@ public struct BrowserFeature {
         @Shared(.discoveredNodes) public var discoveredNodes
         @Shared(.interfaces) public var interfaces
         @Shared(.wrapLines) public var wrapLines
+        /// Nodes to identify to when a link to them is established. Off (absent) by default.
+        @Shared(.identifyNodes) public var identifyNodes
 
+        /// The user's identity as last read from the Keychain. Read at launch, created on first use.
+        public var identity: IdentityClient.Status = .absent
         public var tab: Tab = .browser
         /// Never empty.
         public var tabs: IdentifiedArrayOf<BrowserTab>
@@ -95,8 +99,9 @@ public struct BrowserFeature {
         public var activeLinks: [Data: Data] = [:]
         /// Links with a request outstanding, whether or not a tab still waits for it.
         public var busyLinks: Set<Data> = []
-        /// Pages fetched without request data, so back/forward don't refetch.
-        public var cache: [NomadURL: String] = [:]
+        /// Pages fetched without request data, each kept for as long as its `#!c=` header allows
+        /// (12 hours without one), so back/forward and repeat visits don't refetch.
+        public var cache: [NomadURL: CachedPage] = [:]
         /// The saved tabs have been read back; until then nothing is saved over them.
         public var hasRestoredSession = false
 
@@ -161,6 +166,16 @@ public struct BrowserFeature {
             discoveredNodes.first { $0.destinationHash == hash }?.name
         }
 
+        /// The node the selected tab is showing or loading.
+        public var currentNode: Data? {
+            (current.load?.url ?? current.page?.url)?.destinationHash
+        }
+
+        /// Whether "identify on connect" is on for the selected tab's node.
+        public var identifiesToCurrentNode: Bool {
+            currentNode.map(identifyNodes.contains) ?? false
+        }
+
         /// The selected tab's title.
         public var pageTitle: String? { title(of: current) }
 
@@ -215,6 +230,14 @@ public struct BrowserFeature {
         case deleteInterfaces(IndexSet)
         case setInterface(id: UUID, enabled: Bool)
         case wrapLinesToggled
+        /// Turns "identify on connect" on or off for a node. Turning it on creates the user's
+        /// identity if the device has none. Either way the open link to the node is closed, so
+        /// the node sees the change from the first request of a fresh link.
+        case setIdentify(node: Data, on: Bool)
+        /// Creates the user's identity if the device has none.
+        case createIdentityTapped
+        /// Reads the identity again, after the Keychain couldn't be read.
+        case reloadIdentity
         case pathTimedOut(tab: UUID, load: UUID)
         case fieldChanged(name: String, text: String)
         case radioSelected(name: String, value: String)
@@ -227,6 +250,7 @@ public struct BrowserFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.uuid) var uuid
     @Dependency(\.date.now) var now
+    @Dependency(\.identityClient) var identityClient
 
     public init() {}
 
@@ -253,6 +277,8 @@ public struct BrowserFeature {
                 return .none
 
             case .task:
+                // Read, never created here: an identity is only made when the user first uses one.
+                state.identity = identityClient.load()
                 let restored = restoreSession(&state)
                 let dial = syncInterfaces(&state)
                 // Nothing to restore (a fresh install): start on STRUDEL rather than a blank tab.
@@ -268,6 +294,9 @@ public struct BrowserFeature {
                 return .merge(waiting.map { connect(&state, tab: $0) })
 
             case .becameActive:
+                // The Keychain may have been locked at launch, or another app may have made the
+                // shared identity since.
+                if state.identity.identity == nil { state.identity = identityClient.load() }
                 // Sockets die in the background; re-dial whichever enabled node is down.
                 let down = state.endpoint.tcpClients.ids.filter { state.endpoint.interfaces[$0] == nil }
                 let dials: [Effect<Action>] = down.map { .send(.endpoint(.tcpClients(.element(id: $0, action: .connect)))) }
@@ -467,6 +496,31 @@ public struct BrowserFeature {
                 state.$wrapLines.withLock { $0.toggle() }
                 return .none
 
+            case let .setIdentify(node, on):
+                guard state.identifyNodes.contains(node) != on else { return .none }
+                if on {
+                    // First use is what creates the identity. Without one the setting stays off.
+                    if state.identity.identity == nil { state.identity = identityClient.loadOrCreate() }
+                    guard state.identity.identity != nil else {
+                        if case let .unavailable(reason) = state.identity {
+                            state.current.error = "Identify wasn't turned on, because your identity isn't available. \(reason)"
+                        }
+                        return .none
+                    }
+                    state.$identifyNodes.withLock { _ = $0.insert(node) }
+                } else {
+                    state.$identifyNodes.withLock { _ = $0.remove(node) }
+                }
+                return resetLink(&state, to: node)
+
+            case .createIdentityTapped:
+                if state.identity.identity == nil { state.identity = identityClient.loadOrCreate() }
+                return .none
+
+            case .reloadIdentity:
+                state.identity = identityClient.load()
+                return .none
+
             case let .pathTimedOut(tab, load):
                 guard let current = state.tabs[id: tab]?.load, current.id == load, current.phase == .findingPath
                 else { return .none }
@@ -556,10 +610,14 @@ public struct BrowserFeature {
             state.tabs[id: id]?.error = "File downloads aren't supported yet."
             return .cancel(id: CancelID.pathTimeout(id))
         }
-        if data.isEmpty, navigation != .reload, let markup = state.cache[url] {
-            state.tabs[id: id]?.load = nil
-            show(&state, tab: id, url: url, markup: markup, navigation: navigation)
-            return .cancel(id: CancelID.pathTimeout(id))
+        // A request carrying data is never answered from the cache, and reload never reads it.
+        if data.isEmpty, navigation != .reload, let cached = state.cache[url] {
+            if now <= cached.expires {
+                state.tabs[id: id]?.load = nil
+                show(&state, tab: id, url: url, markup: cached.markup, navigation: navigation)
+                return .cancel(id: CancelID.pathTimeout(id))
+            }
+            state.cache[url] = nil
         }
         state.tabs[id: id]?.load = Load(id: uuid(), url: url, requestData: data, navigation: navigation,
                                         phase: .connecting)
@@ -620,6 +678,47 @@ public struct BrowserFeature {
         return .send(.endpoint(.sendRequestOverLink(linkID: linkID, path: load.url.path, data: load.requestData)))
     }
 
+    /// Keeps a page fetched without request data for as long as its `#!c=` header allows. A page
+    /// that says not to cache also displaces any older copy.
+    private func remember(_ markup: String, for url: NomadURL, _ state: inout State) {
+        let now = now
+        let lifetime = PageCache.lifetime(of: markup)
+        // The cache only lives in memory; dropping what has expired keeps it from growing.
+        state.cache = state.cache.filter { now <= $0.value.expires }
+        state.cache[url] = lifetime > 0
+            ? CachedPage(markup: markup, expires: now.addingTimeInterval(TimeInterval(lifetime)))
+            : nil
+    }
+
+    /// The identify setting for `node` changed. What a node serves can depend on who asks, and
+    /// it decides from the identity present on a link's first request, so: forget its cached
+    /// pages, close the link (a link can't be un-identified), restart whatever was waiting on
+    /// it over a fresh link, and reload the selected tab if it shows that node.
+    private func resetLink(_ state: inout State, to node: Data) -> Effect<Action> {
+        state.cache = state.cache.filter { $0.key.destinationHash != node }
+        var effects: [Effect<Action>] = []
+        if let linkID = state.activeLinks.removeValue(forKey: node) {
+            state.busyLinks.remove(linkID)
+            var restarts: [Effect<Action>] = []
+            for id in tabs(state, where: { $0.linkID == linkID }) {
+                guard let load = state.tabs[id: id]?.load else { continue }
+                if load.isInFlight, !load.requestData.isEmpty {
+                    // Already sent, and perhaps acted on: sending it again could submit a form twice.
+                    restarts.append(fail(&state, tab: id,
+                                         "The connection was restarted to change the identify setting before the node answered. Submit the form again if it didn't go through."))
+                } else {
+                    state.tabs[id: id]?.load?.linkID = nil
+                    restarts.append(connect(&state, tab: id))
+                }
+            }
+            effects.append(.concatenate(.send(.endpoint(.closeLink(linkID: linkID))), .merge(restarts)))
+        }
+        if state.current.load == nil, let url = state.current.page?.url, url.destinationHash == node {
+            effects.append(navigate(&state, tab: state.current.id, to: url, data: Data(), navigation: .reload))
+        }
+        return .merge(effects)
+    }
+
     /// The link's outstanding request is over: free the link and start the next queued tab.
     private func releaseLink(_ state: inout State, _ linkID: Data) -> Effect<Action> {
         state.busyLinks.remove(linkID)
@@ -645,12 +744,33 @@ public struct BrowserFeature {
         case let .linkEstablished(linkID, destination):
             let waiting = tabs(state, where: { $0.url.destinationHash == destination && $0.phase == .connecting })
             guard let first = waiting.first else { return .none }
+            // Identify, when the user turned it on for this node, goes out once per link and
+            // ahead of the first request: the node decides what to serve from the identity
+            // present on that request. A node whose setting is off is never identified to.
+            var identify: Effect<Action> = .none
+            if state.identifyNodes.contains(destination) {
+                if state.identity.identity == nil { state.identity = identityClient.load() }
+                guard let identity = state.identity.identity else {
+                    // Asking anonymously would show the page the user turned identify on to get
+                    // past, with no sign of why. Nothing is sent on this link.
+                    let reason = if case let .unavailable(reason) = state.identity { reason } else {
+                        "This device has no identity yet. Create one under Network, or turn identify off for this node."
+                    }
+                    var effects: [Effect<Action>] = [.send(.endpoint(.closeLink(linkID: linkID)))]
+                    for id in waiting {
+                        effects.append(fail(&state, tab: id,
+                                            "Identify is on for this node, but your identity isn't available, so nothing was requested. \(reason)"))
+                    }
+                    return .merge(effects)
+                }
+                identify = .send(.endpoint(.identifyOverLink(linkID: linkID, identity: identity)))
+            }
             state.activeLinks[destination] = linkID
             for id in waiting.dropFirst() {
                 state.tabs[id: id]?.load?.phase = .queued
                 state.tabs[id: id]?.load?.linkID = linkID
             }
-            return request(&state, tab: first, over: linkID)
+            return .concatenate(identify, request(&state, tab: first, over: linkID))
 
         case let .linkFailed(destination, reason):
             let waiting = tabs(state, where: { $0.url.destinationHash == destination && $0.phase == .connecting })
@@ -713,7 +833,7 @@ public struct BrowserFeature {
                 if let bytes = Self.pageBytes(from: data) {
                     state.tabs[id: id]?.load = nil
                     let markup = String(decoding: bytes, as: UTF8.self)
-                    if load.requestData.isEmpty { state.cache[load.url] = markup }
+                    if load.requestData.isEmpty { remember(markup, for: load.url, &state) }
                     show(&state, tab: id, url: load.url, markup: markup, navigation: load.navigation)
                 } else {
                     effects.append(fail(&state, tab: id, "The node sent an empty or unreadable response."))

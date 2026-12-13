@@ -20,6 +20,7 @@ let package = Package(
                 .product(name: "ReTiCATransport", package: "ReTiCA"),
                 .product(name: "ReTiCAInterfaces", package: "ReTiCA"),
                 .product(name: "ReTiCANode", package: "ReTiCA"),
+                .product(name: "ReTiCAKeychain", package: "ReTiCA"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),
@@ -31,6 +32,7 @@ let package = Package(
                 .product(name: "ReTiCAInterfaces", package: "ReTiCA"),
                 .product(name: "ReTiCATransport", package: "ReTiCA"),
                 .product(name: "ReTiCANode", package: "ReTiCA"),
+                .product(name: "ReTiCAKeychain", package: "ReTiCA"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),

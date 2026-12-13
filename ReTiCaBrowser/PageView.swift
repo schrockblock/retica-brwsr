@@ -11,6 +11,9 @@ struct PageView: View {
 
     static let fontSize: CGFloat = 13
     static var charWidth: CGFloat { fontSize * 0.6 }
+    static var lineHeight: CGFloat { UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular).lineHeight }
+    /// The space a text view keeps above and below its text.
+    static let editorInsets: CGFloat = 16
     static let linkScheme = "micron-link"
 
     private var foreground: Color { document.foreground.map(Color.init) ?? Color(white: 0.87) }
@@ -27,6 +30,8 @@ struct PageView: View {
                 }
                 .padding(8)
             }
+            // Return adds a line in a multi-line field, so dragging the page puts the keyboard away.
+            .scrollDismissesKeyboard(.interactively)
         }
         .font(.system(size: Self.fontSize, design: .monospaced))
         .foregroundStyle(foreground)
@@ -153,7 +158,7 @@ private struct FormElementView: View {
                 if field.masked {
                     SecureField("", text: binding)
                 } else if field.rows > 1 {
-                    TextField("", text: binding, axis: .vertical).lineLimit(field.rows...field.rows)
+                    MultiLineField(text: binding, rows: field.rows, name: field.name)
                 } else {
                     TextField("", text: binding)
                 }
@@ -189,6 +194,33 @@ private struct FormElementView: View {
             }
             .buttonStyle(.plain)
         }
+    }
+}
+
+/// A form field with more than one row. A text view, not a vertical `TextField`: Return always
+/// adds a line break, and text longer than the field's rows scrolls inside it instead of being
+/// cut. The value goes out whole, line breaks included. Since Return no longer puts the keyboard
+/// away, a Done button above the keyboard does.
+private struct MultiLineField: View {
+    @Binding var text: String
+    let rows: Int
+    let name: String
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextEditor(text: $text)
+            .focused($focused)
+            .scrollContentBackground(.hidden)
+            .frame(height: CGFloat(rows) * PageView.lineHeight + PageView.editorInsets)
+            .accessibilityIdentifier("field-\(name)")
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    if focused {
+                        Spacer()
+                        Button("Done") { focused = false }
+                    }
+                }
+            }
     }
 }
 
