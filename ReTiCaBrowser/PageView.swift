@@ -95,12 +95,24 @@ private struct MicronLineView: View {
                 }
             } else {
                 // Long-press a line to copy it; "Select Text" in the menu allows finer selection.
+                // Not `.textSelection`: a selectable line also takes taps just outside itself, so
+                // with rows this close it swallowed every tap on a link in the line above it.
                 Text(attributed(Array(line.elements.enumerated())))
                     .multilineTextAlignment(textAlignment)
                     .fixedSize(horizontal: !wrap, vertical: false)
-                    .textSelection(.enabled)
+                    .contextMenu {
+                        Button("Copy", systemImage: "doc.on.doc") {
+                            UIPasteboard.general.string = plainText
+                        }
+                    }
             }
         }
+    }
+
+    private var plainText: String {
+        line.elements.map { element in
+            if case let .text(string, _, _) = element { string } else { "" }
+        }.joined()
     }
 
     private func attributed(_ elements: [(Int, MicronElement)]) -> AttributedString {
