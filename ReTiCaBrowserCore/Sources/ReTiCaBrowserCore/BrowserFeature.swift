@@ -287,11 +287,26 @@ public struct BrowserFeature {
                 return .concatenate(dial, navigate(&state, tab: state.current.id, to: DefaultPages.strudel,
                                                    data: Data(), navigation: .push))
 
-            case .endpoint(.tcpClients(.element(_, .interface(.connectionEvent(.connected))))):
+            case let .endpoint(.tcpClients(.element(interface, .interface(.connectionEvent(.connected))))):
                 // A path request sent before any interface was up went nowhere: ask again for
                 // every tab still waiting on one.
                 let waiting = tabs(state, where: { $0.phase == .findingPath })
-                return .merge(waiting.map { connect(&state, tab: $0) })
+                // A link request sent over this interface before it reconnected most likely went
+                // into the socket it replaced: iOS closes sockets in the background without saying
+                // so, and a link that brings the app back starts its load before the drop is
+                // reported. Left alone it waits out its establishment deadline. Open the link
+                // again, once per node. A tab can only be connecting over this interface if it was
+                // up before, so a first connect reopens nothing.
+                var stranded: [Data] = []
+                for tab in state.tabs {
+                    guard let load = tab.load, load.phase == .connecting,
+                          state.endpoint.transport.learned[load.url.destinationHash]?.interfaceID == interface,
+                          !stranded.contains(load.url.destinationHash)
+                    else { continue }
+                    stranded.append(load.url.destinationHash)
+                }
+                return .merge(waiting.map { connect(&state, tab: $0) }
+                              + stranded.map { .send(.endpoint(.openLink(destinationHash: $0))) })
 
             case .becameActive:
                 // The Keychain may have been locked at launch, or another app may have made the
@@ -736,10 +751,14 @@ public struct BrowserFeature {
         switch delegate {
         case let .pathLearned(destination, hops):
             recordNode(destination, hops: hops, &state)
-            let waiting = tabs(state, where: { $0.url.destinationHash == destination && $0.phase == .findingPath })
-            return .merge(waiting.map { id in
-                .concatenate(.cancel(id: CancelID.pathTimeout(id)), connect(&state, tab: id))
-            })
+            return continueTabs(waitingForPathTo: destination, &state)
+
+        case let .pathConfirmed(destination, _):
+            // The network answered a path request with an announce the transport has already
+            // taken: a hub's cached copy, typically after a link timed out and the path was
+            // forgotten. The route is back, so tabs waiting for it go on. It isn't the node
+            // speaking, so it is not recorded as heard from.
+            return continueTabs(waitingForPathTo: destination, &state)
 
         case let .linkEstablished(linkID, destination):
             let waiting = tabs(state, where: { $0.url.destinationHash == destination && $0.phase == .connecting })
@@ -904,6 +923,15 @@ public struct BrowserFeature {
     }
 
     // MARK: - Discovery
+
+    /// A path to `destination` is known now: every tab looking for one stops its path timeout and
+    /// connects.
+    private func continueTabs(waitingForPathTo destination: Data, _ state: inout State) -> Effect<Action> {
+        let waiting = tabs(state, where: { $0.url.destinationHash == destination && $0.phase == .findingPath })
+        return .merge(waiting.map { id in
+            .concatenate(.cancel(id: CancelID.pathTimeout(id)), connect(&state, tab: id))
+        })
+    }
 
     /// Remembers `destination` if it's a NomadNet node (its hash is the `nomadnetwork.node`
     /// destination of the identity that announced it).
