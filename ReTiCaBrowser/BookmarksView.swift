@@ -2,6 +2,8 @@ import ComposableArchitecture
 import ReTiCaBrowserCore
 import SwiftUI
 
+/// The Bookmarks tab on iPhone: folders open as their own screens. The Mac shows the same
+/// bookmarks as a folder tree in the window's sidebar (`BookmarkSidebarList`).
 struct BookmarksView: View {
     let store: StoreOf<BrowserFeature>
 
@@ -20,22 +22,7 @@ private struct BookmarkFolderList: View {
     let store: StoreOf<BrowserFeature>
     let folderID: UUID?
 
-    @State private var newFolderName = ""
-    @State private var isNamingNewFolder = false
-    @State private var renaming: RenameTarget?
-    @State private var renameText = ""
-    @State private var moving: Bookmark?
-
-    private enum RenameTarget: Identifiable {
-        case folder(BookmarkFolder)
-        case bookmark(Bookmark)
-        var id: UUID {
-            switch self {
-            case let .folder(f): f.id
-            case let .bookmark(b): b.id
-            }
-        }
-    }
+    @State private var editing: BookmarkEdit?
 
     private var title: String {
         folderID.flatMap { id in store.bookmarkFolders.first { $0.id == id }?.name } ?? "Bookmarks"
@@ -49,9 +36,7 @@ private struct BookmarkFolderList: View {
                 ContentUnavailableView {
                     Label(folderID == nil ? "No bookmarks" : "Empty folder", systemImage: "bookmark")
                 } description: {
-                    Text(folderID == nil
-                         ? "Choose Add Bookmark from the ⋯ menu while viewing a page to save it here."
-                         : "Move bookmarks here from their ⋯ menu, or add them from a page.")
+                    Text(folderID == nil ? DeviceWording.noBookmarks : DeviceWording.emptyFolder)
                 }
             } else {
                 List {
@@ -61,14 +46,7 @@ private struct BookmarkFolderList: View {
                                 NavigationLink(value: folder.id) {
                                     Label(folder.name, systemImage: "folder")
                                 }
-                                .contextMenu {
-                                    Button { startRename(.folder(folder), text: folder.name) } label: {
-                                        Label("Rename", systemImage: "pencil")
-                                    }
-                                    Button(role: .destructive) { store.send(.deleteFolder(id: folder.id)) } label: {
-                                        Label("Delete Folder", systemImage: "trash")
-                                    }
-                                }
+                                .contextMenu { BookmarkFolderMenu(store: store, folder: folder, editing: $editing) }
                                 .swipeActions {
                                     Button(role: .destructive) { store.send(.deleteFolder(id: folder.id)) } label: {
                                         Label("Delete", systemImage: "trash")
@@ -81,7 +59,7 @@ private struct BookmarkFolderList: View {
                     }
                     Section {
                         ForEach(bookmarks) { bookmark in
-                            row(bookmark)
+                            BookmarkRow(store: store, bookmark: bookmark, editing: $editing)
                         }
                         .onDelete { store.send(.deleteBookmarks(folderID: folderID, $0)) }
                         .onMove { store.send(.moveBookmarks(folderID: folderID, $0, $1)) }
@@ -91,58 +69,38 @@ private struct BookmarkFolderList: View {
         }
         .navigationTitle(title)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .barTrailing) {
                 Button {
-                    newFolderName = ""
-                    isNamingNewFolder = true
+                    editing = .newFolder(parentID: folderID)
                 } label: {
                     Image(systemName: "folder.badge.plus")
                 }
                 .accessibilityLabel("New Folder")
             }
+            #if os(iOS)
             if !bookmarks.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) { EditButton() }
+                ToolbarItem(placement: .barTrailing) { EditButton() }
             }
+            #endif
         }
-        .alert("New Folder", isPresented: $isNamingNewFolder) {
-            TextField("Name", text: $newFolderName)
-            Button("Cancel", role: .cancel) {}
-            Button("Create") { store.send(.createFolder(name: newFolderName, parentID: folderID)) }
-        }
-        .alert("Rename", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
-            TextField("Name", text: $renameText)
-            Button("Cancel", role: .cancel) { renaming = nil }
-            Button("Save") {
-                switch renaming {
-                case let .folder(folder)?: store.send(.renameFolder(id: folder.id, name: renameText))
-                case let .bookmark(bookmark)?: store.send(.renameBookmark(id: bookmark.id, title: renameText))
-                case nil: break
-                }
-                renaming = nil
-            }
-        }
-        .sheet(item: $moving) { bookmark in
-            NavigationStack {
-                FolderPicker(store: store, selection: Binding(
-                    get: { bookmark.folderID },
-                    set: { store.send(.moveBookmark(id: bookmark.id, folderID: $0)); moving = nil }))
-                    .navigationTitle("Move “\(bookmark.title)”")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) { Button("Cancel") { moving = nil } }
-                    }
-            }
-            .presentationDetents([.medium, .large])
-        }
+        .modifier(BookmarkEditor(store: store, editing: $editing))
     }
+}
 
-    private func row(_ bookmark: Bookmark) -> some View {
+/// A bookmark: click to open it here; its menu opens it in a new tab, renames, moves or deletes it.
+struct BookmarkRow: View {
+    let store: StoreOf<BrowserFeature>
+    let bookmark: Bookmark
+    @Binding var editing: BookmarkEdit?
+
+    var body: some View {
         Button {
             store.send(.open(bookmark.url))
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(bookmark.title)
                     .foregroundStyle(.primary)
+                    .lineLimit(1)
                 Text(bookmark.url.string)
                     .font(.system(.caption2, design: .monospaced))
                     .foregroundStyle(.secondary)
@@ -153,25 +111,141 @@ private struct BookmarkFolderList: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .help(bookmark.url.string)
         .contextMenu {
             Button { store.send(.openInNewTab(bookmark.url)) } label: {
                 Label("Open in New Tab", systemImage: "plus.square.on.square")
             }
-            Button { startRename(.bookmark(bookmark), text: bookmark.title) } label: {
+            Button { editing = .renameBookmark(bookmark) } label: {
                 Label("Rename", systemImage: "pencil")
             }
-            Button { moving = bookmark } label: {
+            Button { editing = .move(bookmark) } label: {
                 Label("Move to Folder…", systemImage: "folder")
+            }
+            Button { Pasteboard.copy(bookmark.url.string) } label: {
+                Label("Copy Address", systemImage: "doc.on.doc")
             }
             Button(role: .destructive) { store.send(.deleteBookmark(id: bookmark.id)) } label: {
                 Label("Delete", systemImage: "trash")
             }
         }
     }
+}
 
-    private func startRename(_ target: RenameTarget, text: String) {
-        renameText = text
-        renaming = target
+/// A folder's right-click / long-press menu.
+struct BookmarkFolderMenu: View {
+    let store: StoreOf<BrowserFeature>
+    let folder: BookmarkFolder
+    @Binding var editing: BookmarkEdit?
+
+    var body: some View {
+        Button { editing = .renameFolder(folder) } label: {
+            Label("Rename", systemImage: "pencil")
+        }
+        #if os(macOS)
+        // On iPhone a subfolder is made from inside the folder; the Mac's tree has no inside.
+        Button { editing = .newFolder(parentID: folder.id) } label: {
+            Label("New Folder Inside", systemImage: "folder.badge.plus")
+        }
+        #endif
+        Button(role: .destructive) { store.send(.deleteFolder(id: folder.id)) } label: {
+            Label("Delete Folder", systemImage: "trash")
+        }
+    }
+}
+
+/// What the user asked to change about their bookmarks: each opens the matching alert or sheet.
+enum BookmarkEdit: Identifiable, Equatable {
+    case newFolder(parentID: UUID?)
+    case renameFolder(BookmarkFolder)
+    case renameBookmark(Bookmark)
+    case move(Bookmark)
+
+    var id: String {
+        switch self {
+        case let .newFolder(parent): "new-\(parent?.uuidString ?? "top")"
+        case let .renameFolder(folder): "folder-\(folder.id)"
+        case let .renameBookmark(bookmark): "bookmark-\(bookmark.id)"
+        case let .move(bookmark): "move-\(bookmark.id)"
+        }
+    }
+
+    /// The name the alert's field starts with.
+    var initialName: String {
+        switch self {
+        case .newFolder, .move: ""
+        case let .renameFolder(folder): folder.name
+        case let .renameBookmark(bookmark): bookmark.title
+        }
+    }
+}
+
+/// Presents what a `BookmarkEdit` asks for: the New Folder and Rename alerts, and the Move sheet.
+struct BookmarkEditor: ViewModifier {
+    let store: StoreOf<BrowserFeature>
+    @Binding var editing: BookmarkEdit?
+    @State private var name = ""
+
+    private var isNewFolder: Bool {
+        if case .newFolder = editing { true } else { false }
+    }
+
+    private var isRenaming: Bool {
+        switch editing {
+        case .renameFolder, .renameBookmark: true
+        default: false
+        }
+    }
+
+    private var moving: Binding<Bookmark?> {
+        Binding(
+            get: { if case let .move(bookmark) = editing { bookmark } else { nil } },
+            set: { if $0 == nil { editing = nil } })
+    }
+
+    private func presented(_ shown: Bool) -> Binding<Bool> {
+        Binding(get: { shown }, set: { if !$0 { editing = nil } })
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: editing) { _, edit in name = edit?.initialName ?? "" }
+            .alert("New Folder", isPresented: presented(isNewFolder)) {
+                TextField("Name", text: $name)
+                Button("Cancel", role: .cancel) { editing = nil }
+                Button("Create") {
+                    if case let .newFolder(parentID) = editing {
+                        store.send(.createFolder(name: name, parentID: parentID))
+                    }
+                    editing = nil
+                }
+            }
+            .alert("Rename", isPresented: presented(isRenaming)) {
+                TextField("Name", text: $name)
+                Button("Cancel", role: .cancel) { editing = nil }
+                Button("Save") {
+                    switch editing {
+                    case let .renameFolder(folder)?: store.send(.renameFolder(id: folder.id, name: name))
+                    case let .renameBookmark(bookmark)?: store.send(.renameBookmark(id: bookmark.id, title: name))
+                    default: break
+                    }
+                    editing = nil
+                }
+            }
+            .sheet(item: moving) { bookmark in
+                NavigationStack {
+                    FolderPicker(store: store, selection: Binding(
+                        get: { bookmark.folderID },
+                        set: { store.send(.moveBookmark(id: bookmark.id, folderID: $0)); editing = nil }))
+                        .navigationTitle("Move “\(bookmark.title)”")
+                        .inlineNavigationTitle()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { editing = nil } }
+                        }
+                }
+                .presentationDetents([.medium, .large])
+                .macSheetFrame()
+            }
     }
 }
 
@@ -247,8 +321,9 @@ struct AddBookmarkSheet: View {
                     FolderPickerRows(store: store, selection: $folderID)
                 }
             }
+            .scrollingFormStyle()
             .navigationTitle("Add Bookmark")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -259,5 +334,6 @@ struct AddBookmarkSheet: View {
                 }
             }
         }
+        .macSheetFrame(minWidth: 440, minHeight: 420)
     }
 }

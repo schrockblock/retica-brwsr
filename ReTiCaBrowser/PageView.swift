@@ -11,7 +11,7 @@ struct PageView: View {
 
     static let fontSize: CGFloat = 13
     static var charWidth: CGFloat { fontSize * 0.6 }
-    static var lineHeight: CGFloat { UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular).lineHeight }
+    static var lineHeight: CGFloat { PageFont.lineHeight(ofSize: fontSize) }
     /// The space a text view keeps above and below its text.
     static let editorInsets: CGFloat = 16
     static let linkScheme = "micron-link"
@@ -102,7 +102,7 @@ private struct MicronLineView: View {
                     .fixedSize(horizontal: !wrap, vertical: false)
                     .contextMenu {
                         Button("Copy", systemImage: "doc.on.doc") {
-                            UIPasteboard.general.string = plainText
+                            Pasteboard.copy(plainText)
                         }
                     }
             }
@@ -175,8 +175,7 @@ private struct FormElementView: View {
                     TextField("", text: binding)
                 }
             }
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
+            .plainTextEntry()
             .padding(.horizontal, 4)
             .padding(.vertical, 2)
             .frame(width: min(CGFloat(field.width) * PageView.charWidth, 320))
@@ -212,7 +211,7 @@ private struct FormElementView: View {
 /// A form field with more than one row. A text view, not a vertical `TextField`: Return always
 /// adds a line break, and text longer than the field's rows scrolls inside it instead of being
 /// cut. The value goes out whole, line breaks included. Since Return no longer puts the keyboard
-/// away, a Done button above the keyboard does.
+/// away, a Done button above the keyboard does (iOS; a Mac has no on-screen keyboard).
 private struct MultiLineField: View {
     @Binding var text: String
     let rows: Int
@@ -225,6 +224,7 @@ private struct MultiLineField: View {
             .scrollContentBackground(.hidden)
             .frame(height: CGFloat(rows) * PageView.lineHeight + PageView.editorInsets)
             .accessibilityIdentifier("field-\(name)")
+            #if os(iOS)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     if focused {
@@ -233,6 +233,7 @@ private struct MultiLineField: View {
                     }
                 }
             }
+            #endif
     }
 }
 

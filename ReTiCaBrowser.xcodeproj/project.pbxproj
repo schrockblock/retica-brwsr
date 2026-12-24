@@ -17,6 +17,12 @@
 		8EAD95CB24E8BEE09025C51A /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E918D79C3C2371A3D1761B /* DiscoverView.swift */; };
 		DA3F52A134AAD2D165905248 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61A38F9B722663A763D4A853 /* RootView.swift */; };
 		FB71214F2127BCA8CAEF385E /* ReTiCaBrowserCore in Frameworks */ = {isa = PBXBuildFile; productRef = 549EB729CA89857C689599F0 /* ReTiCaBrowserCore */; };
+		A1C0DE0100000000000000B1 /* Pasteboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0100000000000000F1 /* Pasteboard.swift */; };
+		A1C0DE0100000000000000B2 /* PlatformModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0100000000000000F2 /* PlatformModifiers.swift */; };
+		A1C0DE0100000000000000B3 /* SelectableTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0100000000000000F3 /* SelectableTextView.swift */; };
+		A1C0DE0100000000000000B4 /* BrowserCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0100000000000000F4 /* BrowserCommands.swift */; };
+		A1C0DE0100000000000000B5 /* TabStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0100000000000000F5 /* TabStrip.swift */; };
+		A1C0DE0100000000000000B6 /* MacRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0100000000000000F6 /* MacRootView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +39,13 @@
 		ED9B263271847CE43DCD06CB /* TabSwitcherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabSwitcherView.swift; sourceTree = "<group>"; };
 		F7684D3544E79EEDBC1A43E2 /* BrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserView.swift; sourceTree = "<group>"; };
 		F805E7244C5B652A79798664 /* BookmarksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarksView.swift; sourceTree = "<group>"; };
+		A1C0DE0100000000000000F1 /* Pasteboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pasteboard.swift; sourceTree = "<group>"; };
+		A1C0DE0100000000000000F2 /* PlatformModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformModifiers.swift; sourceTree = "<group>"; };
+		A1C0DE0100000000000000F3 /* SelectableTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectableTextView.swift; sourceTree = "<group>"; };
+		A1C0DE0100000000000000F4 /* BrowserCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserCommands.swift; sourceTree = "<group>"; };
+		A1C0DE0100000000000000F5 /* TabStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabStrip.swift; sourceTree = "<group>"; };
+		A1C0DE0100000000000000F6 /* MacRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacRootView.swift; sourceTree = "<group>"; };
+		A1C0DE0100000000000000F7 /* ReTiCaBrowser-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ReTiCaBrowser-macOS.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,8 +69,11 @@
 				A7E918D79C3C2371A3D1761B /* DiscoverView.swift */,
 				5B1E0D7A3C9F42E68A7D10C4 /* Info.plist */,
 				2710DC5010621DED0B61B844 /* InterfacesView.swift */,
+				A1C0DE0100000000000000C2 /* Mac */,
 				9117E269970E3491625877D6 /* PageView.swift */,
+				A1C0DE0100000000000000C1 /* Platform */,
 				8D2A6C4E1F7B43A9B05E91D3 /* ReTiCaBrowser.entitlements */,
+				A1C0DE0100000000000000F7 /* ReTiCaBrowser-macOS.entitlements */,
 				0CD4FE89E961D543A4F7AFA1 /* ReTiCaBrowserApp.swift */,
 				61A38F9B722663A763D4A853 /* RootView.swift */,
 				ED9B263271847CE43DCD06CB /* TabSwitcherView.swift */,
@@ -72,6 +88,26 @@
 				460B88E61993BF50A19984D3 /* ReTiCaBrowser */,
 				61D386FB2BCF816C12FFEB11 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		A1C0DE0100000000000000C1 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				A1C0DE0100000000000000F1 /* Pasteboard.swift */,
+				A1C0DE0100000000000000F2 /* PlatformModifiers.swift */,
+				A1C0DE0100000000000000F3 /* SelectableTextView.swift */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		A1C0DE0100000000000000C2 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				A1C0DE0100000000000000F4 /* BrowserCommands.swift */,
+				A1C0DE0100000000000000F6 /* MacRootView.swift */,
+				A1C0DE0100000000000000F5 /* TabStrip.swift */,
+			);
+			path = Mac;
 			sourceTree = "<group>";
 		};
 		61D386FB2BCF816C12FFEB11 /* Products */ = {
@@ -168,6 +204,12 @@
 				72BDBCBFF75E5A6F26E7FE27 /* ReTiCaBrowserApp.swift in Sources */,
 				DA3F52A134AAD2D165905248 /* RootView.swift in Sources */,
 				7538AF6202F9DF68ABBF999C /* TabSwitcherView.swift in Sources */,
+				A1C0DE0100000000000000B1 /* Pasteboard.swift in Sources */,
+				A1C0DE0100000000000000B2 /* PlatformModifiers.swift in Sources */,
+				A1C0DE0100000000000000B3 /* SelectableTextView.swift in Sources */,
+				A1C0DE0100000000000000B4 /* BrowserCommands.swift in Sources */,
+				A1C0DE0100000000000000B5 /* TabStrip.swift in Sources */,
+				A1C0DE0100000000000000B6 /* MacRootView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -238,13 +280,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ReTiCaBrowser/ReTiCaBrowser.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "ReTiCaBrowser/ReTiCaBrowser-macOS.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = HK6WSAR793;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ReTiCaBrowser/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ReticaBrwsr;
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.utilities";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -254,10 +299,18 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = co.lithobyte.ReTiCABrwsr;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SDKROOT = iphoneos;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -333,13 +386,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ReTiCaBrowser/ReTiCaBrowser.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "ReTiCaBrowser/ReTiCaBrowser-macOS.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = HK6WSAR793;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ReTiCaBrowser/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ReticaBrwsr;
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.utilities";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Reticulum nodes on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -349,10 +405,18 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = co.lithobyte.ReTiCABrwsr;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SDKROOT = iphoneos;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;

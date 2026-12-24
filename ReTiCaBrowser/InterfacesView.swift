@@ -30,23 +30,34 @@ struct InterfacesView: View {
                                 get: { entry.enabled },
                                 set: { store.send(.setInterface(id: entry.id, enabled: $0)) }))
                                 .labelsHidden()
+                                #if os(macOS)
+                                .toggleStyle(.switch)
+                                #endif
+                        }
+                        .macContextMenu {
+                            Button(role: .destructive) {
+                                if let index = store.interfaces.firstIndex(where: { $0.id == entry.id }) {
+                                    store.send(.deleteInterfaces(IndexSet(integer: index)))
+                                }
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
                         }
                     }
                     .onDelete { store.send(.deleteInterfaces($0)) }
                 } header: {
                     Text("TCP nodes")
                 } footer: {
-                    Text("Green: connected. Orange: connecting. The browser reaches NomadNet nodes through these Reticulum transport nodes.")
+                    Text("Green: connected. Orange: connecting. The browser reaches NomadNet nodes through these Reticulum transport nodes.\(DeviceWording.deleteNode)")
                 }
 
                 Section("Add a node") {
                     TextField("Name (optional)", text: $name)
                     TextField("Host", text: $host)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .keyboardType(.URL)
+                        .plainTextEntry()
+                        .platformKeyboard(.url)
                     TextField("Port", text: $port)
-                        .keyboardType(.numberPad)
+                        .platformKeyboard(.numberPad)
                     Button("Add") {
                         guard let portNumber = Int(port) else { return }
                         store.send(.addInterface(name: name, host: host, port: portNumber))
@@ -64,6 +75,7 @@ struct InterfacesView: View {
                 identitySection
                 if !store.identifyNodes.isEmpty { identifiedNodesSection }
             }
+            .scrollingFormStyle()
             .navigationTitle("Network")
             .confirmationDialog("Create an identity?", isPresented: $isConfirmingCreate, titleVisibility: .visible) {
                 Button("Create Identity") { store.send(.createIdentityTapped) }
@@ -85,7 +97,7 @@ struct InterfacesView: View {
                     .textSelection(.enabled)
                     .accessibilityIdentifier("identity-hash")
                 Button {
-                    UIPasteboard.general.string = hash
+                    Pasteboard.copy(hash)
                     copied = true
                 } label: {
                     Label(copied ? "Copied" : "Copy Identity Hash", systemImage: copied ? "checkmark" : "doc.on.doc")
@@ -137,6 +149,13 @@ struct InterfacesView: View {
                         .font(.system(.caption, design: .monospaced))
                         .foregroundStyle(.secondary)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .macContextMenu {
+                    Button { store.send(.setIdentify(node: node, on: false)) } label: {
+                        Label("Stop Identifying", systemImage: "person.badge.minus")
+                    }
+                }
             }
             .onDelete { offsets in
                 for index in offsets { store.send(.setIdentify(node: nodes[index], on: false)) }
@@ -144,7 +163,7 @@ struct InterfacesView: View {
         } header: {
             Text("Nodes you identify to")
         } footer: {
-            Text("Swipe a node to stop identifying to it. To add one, open the node and choose Identify to This Node from the page menu.")
+            Text(DeviceWording.stopIdentifying)
         }
     }
 }
