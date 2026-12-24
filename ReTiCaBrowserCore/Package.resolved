@@ -1,5 +1,5 @@
 {
-  "originHash" : "824f706696a0ab689a2d2741261f7f7e68ad900c8f8ebcf97249ff366b085ac2",
+  "originHash" : "2a5be12d473c15a01bd55233f273a1fbe9c89f5a7859da8293d013b98e04123c",
   "pins" : [
     {
       "identity" : "asn1",
@@ -38,12 +38,48 @@
       }
     },
     {
+      "identity" : "fcb",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/schrockblock/fcb.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "98dd4b9560f9ea6b9ba1eea8d0c3aada279663da"
+      }
+    },
+    {
       "identity" : "ios-corebluetooth-mock",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/NordicSemiconductor/IOS-CoreBluetooth-Mock.git",
       "state" : {
-        "revision" : "1356e63ea8fc1d80d2e0f6e2f71ec1bd0956adda",
-        "version" : "1.1.0"
+        "revision" : "b1d15e13b3c10b86a61ec3995a621b2c63b857d7",
+        "version" : "1.1.2"
+      }
+    },
+    {
+      "identity" : "meshcorekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/schrockblock/meshcorekit.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "2e43cac2816825034008e7c40d1003410e26d435"
+      }
+    },
+    {
+      "identity" : "meshtastickit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/schrockblock/meshtastickit.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "12b7ac9bef072a8322c5236aefd43f61faee61c1"
+      }
+    },
+    {
+      "identity" : "rnodekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/schrockblock/rnodekit.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9f3fcde95d0b1a023fcecec381fe163cc055d7b1"
       }
     },
     {
@@ -78,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-composable-architecture",
       "state" : {
-        "revision" : "377da4061db10d26337a71bb279c506bb951f50f",
-        "version" : "1.26.2"
+        "branch" : "release-finished-effect-tasks",
+        "revision" : "ef375433435ebe432d1e367e893ed869d96cfff0"
       }
     },
     {
@@ -150,8 +186,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-protobuf",
       "state" : {
-        "revision" : "3d537cb81aef272a03cb3be815439e9bf0eb3bd3",
-        "version" : "1.39.0"
+        "revision" : "d872f9c7082449ce9319f7c427afc411422be4de",
+        "version" : "1.44.0"
       }
     },
     {
