@@ -251,6 +251,7 @@ public struct BrowserFeature {
     @Dependency(\.uuid) var uuid
     @Dependency(\.date.now) var now
     @Dependency(\.identityClient) var identityClient
+    @Dependency(\.networkStampPolicy) var networkStampPolicy
 
     public init() {}
 
@@ -277,6 +278,12 @@ public struct BrowserFeature {
                 return .none
 
             case .task:
+                // Stamp what we send (`NetworkStampPolicy`), set before the first dial below, so no
+                // path request or link request goes out unstamped.
+                if networkStampPolicy.stampsWhatWeSend {
+                    state.endpoint.transport.stampPathRequests = true
+                    state.endpoint.linkPlane.alwaysStampLinkRequests = true
+                }
                 // Read, never created here: an identity is only made when the user first uses one.
                 state.identity = identityClient.load()
                 let restored = restoreSession(&state)
